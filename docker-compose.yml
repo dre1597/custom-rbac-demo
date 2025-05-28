@@ -1,0 +1,60 @@
+services:
+  api:
+    build: .
+    container_name: api
+    hostname: api
+    networks:
+      - localprom
+    ports:
+      - "3333:3333"
+    volumes:
+      - "./logs:/var/log"
+    command: [ "sh", "-c", "mkdir -p /var/log && npm run start:prod >> /var/log/api.log 2>&1" ]
+
+  prometheus:
+    image: prom/prometheus
+    volumes:
+      - "./prometheus.yml:/etc/prometheus/prometheus.yml"
+    networks:
+      - localprom
+    ports:
+      - "9090:9090"
+
+  node-exporter:
+    image: prom/node-exporter
+    networks:
+      - localprom
+    ports:
+      - "9100:9100"
+
+  grafana:
+    image: grafana/grafana
+    container_name: grafana
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    networks:
+      - localprom
+    ports:
+      - "9200:3000"
+
+  loki:
+    image: grafana/loki:latest
+    networks:
+      - localprom
+    ports:
+      - "3100:3100"
+
+  promtail:
+    image: grafana/promtail:latest
+    networks:
+      - localprom
+    volumes:
+      - "./logs:/var/log"
+      - "./promtail-config.yml:/etc/promtail/config.yml"
+    depends_on:
+      - loki
+
+
+networks:
+  localprom:
+    driver: bridge
