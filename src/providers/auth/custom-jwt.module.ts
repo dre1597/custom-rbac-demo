@@ -9,8 +9,12 @@ import { JwtModule } from '@nestjs/jwt';
       inject: [ConfigService],
       useFactory: (configService: ConfigService) => {
         return {
-          secret: configService.get('auth.jwtSecret'),
-          signOptions: { expiresIn: configService.get('auth.jwtExpiresIn') },
+          privateKey: configService.get('auth.jwtPrivateKey'),
+          publicKey: configService.get('auth.jwtPublicKey'),
+          signOptions: {
+            expiresIn: configService.get('auth.jwtExpiresIn'),
+            algorithm: 'RS256',
+          },
         };
       },
     }),

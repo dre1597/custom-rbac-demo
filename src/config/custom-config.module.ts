@@ -21,7 +21,11 @@ export class ConfigValidationDto {
 
   @IsNotEmpty()
   @IsString()
-  JWT_SECRET?: string;
+  JWT_PRIVATE_KEY?: string;
+
+  @IsNotEmpty()
+  @IsString()
+  JWT_PUBLIC_KEY?: string;
 
   @IsNotEmpty()
   @IsString()
@@ -29,7 +33,11 @@ export class ConfigValidationDto {
 
   @IsNotEmpty()
   @IsString()
-  JWT_REFRESH_SECRET?: string;
+  JWT_REFRESH_PRIVATE_KEY?: string;
+
+  @IsNotEmpty()
+  @IsString()
+  JWT_REFRESH_PUBLIC_KEY?: string;
 
   @IsNotEmpty()
   @IsString()

@@ -6,8 +6,10 @@ export const apiConfig = registerAs('api', () => ({
 }));
 
 export const authConfig = registerAs('auth', () => ({
-  jwtSecret: process.env.JWT_SECRET,
+  jwtPrivateKey: process.env.JWT_PRIVATE_KEY,
+  jwtPublicKey: process.env.JWT_PUBLIC_KEY,
   jwtExpiresIn: process.env.JWT_EXPIRATION,
-  jwtRefreshSecret: process.env.JWT_REFRESH_SECRET,
+  jwtRefreshPrivateKey: process.env.JWT_REFRESH_PRIVATE_KEY,
+  jwtRefreshPublicKey: process.env.JWT_REFRESH_PUBLIC_KEY,
   jwtRefreshExpiresIn: process.env.JWT_REFRESH_EXPIRATION,
 }));

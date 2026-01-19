@@ -21,6 +21,7 @@
     "migration:generate": "npx sequelize-cli migration:generate --name",
     "migration:run": "npx sequelize-cli db:migrate",
     "migration:revert": "npx sequelize-cli db:migrate:undo",
+    "generate:keys": "ts-node src/scripts/generate-keys.ts",
     "seed:generate": "npx sequelize-cli seed:generate --name",
     "db:seed": "npx sequelize-cli db:seed:all"
   },

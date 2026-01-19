@@ -19,7 +19,8 @@ export class JwtRefreshTokenStrategy extends PassportStrategy(
     super({
       jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
       ignoreExpiration: false,
-      secretOrKey: configService.get('auth.jwtRefreshSecret'),
+      secretOrKey: configService.get('auth.jwtRefreshPublicKey'),
+      algorithms: ['RS256'],
       passReqToCallback: true,
     });
   }

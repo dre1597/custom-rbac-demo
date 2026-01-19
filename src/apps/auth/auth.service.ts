@@ -61,14 +61,16 @@ export class AuthService {
   private generateJwtToken(payload: JwtPayload) {
     return this.jwtService.sign(payload, {
       expiresIn: this.configService.get('auth.jwtExpiresIn'),
-      secret: this.configService.get('auth.jwtSecret'),
+      privateKey: this.configService.get('auth.jwtPrivateKey'),
+      algorithm: 'RS256',
     });
   }
 
   private async generateRefreshToken(payload: JwtPayload) {
     const refreshToken = this.jwtService.sign(payload, {
       expiresIn: this.configService.get('auth.jwtRefreshExpiresIn'),
-      secret: this.configService.get('auth.jwtRefreshSecret'),
+      privateKey: this.configService.get('auth.jwtRefreshPrivateKey'),
+      algorithm: 'RS256',
     });
 
     await this.userService.updateRefreshToken(payload.id, refreshToken);
