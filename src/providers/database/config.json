@@ -1,7 +1,7 @@
 {
   "development": {
     "dialect": "sqlite",
-    "storage": ":memory:",
+    "storage": "src/providers/database/database.sqlite",
     "logging": false,
     "dialectOptions": {
       "foreignKeys": true

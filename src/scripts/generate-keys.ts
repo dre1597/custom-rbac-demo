@@ -21,7 +21,7 @@ function formatKeyForEnv(key: string): string {
 }
 
 function updateEnvFile() {
-  const envPath = path.join(__dirname, '.env');
+  const envPath = path.join(__dirname, '..', '..', '.env');
   let envContent = '';
 
   if (fs.existsSync(envPath)) {
